@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SME Financial Health Assessment</title>
+</head>
+<body>
+    <h2>SME Financial Health Assessment Tool</h2>
+
+    <form id="healthForm">
+        <input type="number" placeholder="Annual Revenue" id="annual_revenue" required><br><br>
+        <input type="number" placeholder="Annual Expenses" id="annual_expenses" required><br><br>
+        <input type="number" placeholder="Cash Flow" id="cash_flow" required><br><br>
+        <input type="number" placeholder="Total Debt" id="total_debt" required><br><br>
+        <input type="number" placeholder="Current Assets" id="current_assets" required><br><br>
+        <input type="number" placeholder="Current Liabilities" id="current_liabilities" required><br><br>
+        <input type="number" step="0.01" placeholder="Profit Margin" id="profit_margin" required><br><br>
+
+        <button type="submit">Assess Health</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("healthForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const data = {
+                annual_revenue: Number(document.getElementById("annual_revenue").value),
+                annual_expenses: Number(document.getElementById("annual_expenses").value),
+                cash_flow: Number(document.getElementById("cash_flow").value),
+                total_debt: Number(document.getElementById("total_debt").value),
+                current_assets: Number(document.getElementById("current_assets").value),
+                current_liabilities: Number(document.getElementById("current_liabilities").value),
+                profit_margin: Number(document.getElementById("profit_margin").value)
+            };
+
+            const response = await fetch("http://127.0.0.1:8000/assess", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById("result").innerText =
+                `Health Score: ${result.health_score} | Risk Level: ${result.risk_level}`;
+        });
+    </script>
+</body>
+</html>
